@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laravel 12 Full-Stack Course Presentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;600;700&family=JetBrains+Mono&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Anuphan', sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .slide {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 2rem;
+      border-bottom: 1px solid #1e293b;
+      position: relative;
+    }
+
+    .code-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .laravel-red {
+      color: #FF2D20;
+    }
+
+    .bg-laravel {
+      background-color: #FF2D20;
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid #334155;
+      border-radius: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: #475569;
+      transform: translateY(-5px);
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      items-center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #334155;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    .image-placeholder {
+      background: #1e293b;
+      border: 2px dashed #334155;
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      color: #475569;
+    }
+
+    /* Custom Progress Bar */
+    .progress-line {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #FF2D20;
+      transition: width 0.3s ease;
+      z-index: 100;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade {
+      animation: fadeIn 0.8s ease forwards;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="progress-line" id="progressBar"></div>
+
+  <!-- Slide 1: Hero -->
+  <section class="slide text-center overflow-hidden">
+    <div class="absolute inset-0 z-0 opacity-20">
+      <div class="absolute top-10 left-10 w-64 h-64 bg-blue-500 rounded-full blur-[100px]"></div>
+      <div class="absolute bottom-10 right-10 w-64 h-64 bg-red-500 rounded-full blur-[100px]"></div>
+    </div>
+    <div class="relative z-10 animate-fade">
+      <div class="flex justify-center gap-4 mb-8 text-4xl">
+        <i class="fab fa-html5 text-orange-500"></i>
+        <i class="fab fa-css3-alt text-blue-500"></i>
+        <i class="fab fa-js text-yellow-400"></i>
+        <i class="fab fa-laravel text-red-500"></i>
+      </div>
+      <h1 class="text-6xl md:text-8xl font-bold mb-6 tracking-tighter">Zero to <span
+          class="laravel-red">Full-Stack</span></h1>
+      <p class="text-2xl text-slate-400 max-w-3xl mx-auto font-light">
+        สร้างระบบจัดการสินค้า (CRUD) พร้อมระบบสมาชิกและอัปโหลดรูปภาพ <br>ด้วย <span
+          class="text-white font-semibold">Laravel 12</span> ภายใน 5 วัน
+      </p>
+      <div class="mt-12 flex justify-center gap-6">
+        <span class="px-6 py-2 bg-slate-800 rounded-full text-sm border border-slate-700">5 Days Intensive</span>
+        <span class="px-6 py-2 bg-slate-800 rounded-full text-sm border border-slate-700">Beginner Friendly</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 2: Day 1 - Front-End -->
+  <section class="slide max-w-6xl mx-auto" id="day1">
+    <div class="flex items-center gap-4 mb-12">
+      <span class="bg-blue-600 px-6 py-1 rounded-full text-sm font-bold">DAY 01</span>
+      <h2 class="text-4xl font-bold">The Visual Experience</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="card p-8">
+        <div class="step-number">1</div>
+        <h3 class="text-2xl font-bold mb-4">HTML5 & Tailwind UI</h3>
+        <ul class="space-y-4 text-slate-400">
+          <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> วางโครงสร้างหน้าเว็บ (Semantic HTML) อ้างอิง
+            W3Schools</li>
+          <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> จัด Layout ด้วย Tailwind CSS (Flexbox & Grid)</li>
+          <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> สร้าง Form สำหรับรับข้อมูลและช่องอัปโหลดไฟล์</li>
+        </ul>
+      </div>
+      <div class="card p-8 border-yellow-500/30">
+        <div class="step-number bg-yellow-500/20 text-yellow-500">2</div>
+        <h3 class="text-2xl font-bold mb-4">JavaScript Interactivity</h3>
+        <ul class="space-y-4 text-slate-400">
+          <li><i class="fas fa-check-circle text-yellow-500 mr-2"></i> DOM Manipulation: เข้าถึงและแก้ไขเนื้อหาหน้าเว็บ
+          </li>
+          <li><i class="fas fa-check-circle text-yellow-500 mr-2"></i> <strong>Workshop:</strong> ระบบ Preview
+            รูปภาพก่อนอัปโหลด</li>
+          <li><i class="fas fa-check-circle text-yellow-500 mr-2"></i> การจัดการ Event ต่างๆ เช่น Click และ Change</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-8 image-placeholder italic">
+
+    </div>
+  </section>
+
+  <!-- Slide 3: Day 2 - Laravel & Auth -->
+  <section class="slide max-w-6xl mx-auto" id="day2">
+    <div class="flex items-center gap-4 mb-12">
+      <span class="bg-laravel px-6 py-1 rounded-full text-sm font-bold">DAY 02</span>
+      <h2 class="text-4xl font-bold">The Engine & Security</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card p-6 border-red-500/20">
+        <h4 class="font-bold text-xl mb-4 laravel-red">Installation</h4>
+        <p class="text-sm text-slate-400 mb-4">เซ็ตอัพ Laravel 12 และเชื่อมต่อ MySQL Database ผ่านไฟล์ .env</p>
+        <div class="code-font text-xs bg-black p-3 rounded">php artisan serve</div>
+      </div>
+      <div class="card p-6">
+        <h4 class="font-bold text-xl mb-4">MVC Architecture</h4>
+        <p class="text-sm text-slate-400">ทำความเข้าใจการไหลของข้อมูลจาก Route ไป Controller และจบที่ View</p>
+      </div>
+      <div class="card p-6 border-emerald-500/20">
+        <h4 class="font-bold text-xl mb-4 text-emerald-500">Authentication</h4>
+        <p class="text-sm text-slate-400">ติดตั้ง Laravel Breeze: ระบบ Login, Register และ Password Reset ในพริบตา</p>
+      </div>
+    </div>
+    <div class="mt-12 bg-slate-800/50 p-8 rounded-2xl border border-slate-700">
+      <h4 class="font-bold mb-4"><i class="fas fa-key mr-2 laravel-red"></i> ทำไมต้องเรียนระบบ Auth?</h4>
+      <p class="text-slate-400">ในโลกความเป็นจริง ข้อมูลสำคัญต้องถูกปกป้อง เราจะเรียนรู้วิธีการใช้ Middleware
+        เพื่อล็อกหน้าเว็บให้เข้าได้เฉพาะสมาชิกเท่านั้น</p>
+    </div>
+  </section>
+
+  <!-- Slide 4: Day 3 - Database & Read -->
+  <section class="slide max-w-6xl mx-auto" id="day3">
+    <div class="flex items-center gap-4 mb-12">
+      <span class="bg-emerald-600 px-6 py-1 rounded-full text-sm font-bold">DAY 03</span>
+      <h2 class="text-4xl font-bold">The Memory (Database)</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <div class="mb-8">
+          <h3 class="text-2xl font-bold mb-2">Migrations & Eloquent</h3>
+          <p class="text-slate-400 italic">Version Control สำหรับ Database</p>
+        </div>
+        <div class="space-y-6">
+          <div class="flex gap-4">
+            <div class="text-emerald-500 text-2xl"><i class="fas fa-table"></i></div>
+            <div>
+              <h5 class="font-bold">Schema Design</h5>
+              <p class="text-sm text-slate-400">ออกแบบตาราง Product พร้อมฟิลด์ image_path</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="text-emerald-500 text-2xl"><i class="fas fa-link"></i></div>
+            <div>
+              <h5 class="font-bold">Eloquent Model</h5>
+              <p class="text-sm text-slate-400">คุยกับฐานข้อมูลด้วยภาษาคนผ่าน ORM</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="text-emerald-500 text-2xl"><i class="fas fa-list-ul"></i></div>
+            <div>
+              <h5 class="font-bold">Read Operation</h5>
+              <p class="text-sm text-slate-400">ดึงข้อมูลมาแสดงเป็นตารางสินค้า (Product List)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="image-placeholder italic">
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Day 4 - Image Engine -->
+  <section class="slide max-w-6xl mx-auto" id="day4">
+    <div class="flex items-center gap-4 mb-12">
+      <span class="bg-purple-600 px-6 py-1 rounded-full text-sm font-bold">DAY 04</span>
+      <h2 class="text-4xl font-bold">The Image Engine</h2>
+    </div>
+
+    <div class="card p-10 border-purple-500/30">
+      <h3 class="text-3xl font-bold mb-8 text-purple-400 flex items-center gap-4">
+        <i class="fas fa-cloud-upload-alt"></i> ระบบอัปโหลดรูปภาพที่สมบูรณ์
+      </h3>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="space-y-6">
+          <div class="bg-black/50 p-6 rounded-xl border border-slate-700">
+            <h5 class="font-bold mb-2">1. Validation</h5>
+            <p class="text-sm text-slate-400">ตรวจเช็คประเภทไฟล์ (.jpg, .png) และขนาดไฟล์ไม่ให้เกินที่กำหนด</p>
+          </div>
+          <div class="bg-black/50 p-6 rounded-xl border border-slate-700">
+            <h5 class="font-bold mb-2">2. Storage Disk</h5>
+            <p class="text-sm text-slate-400">จัดเก็บไฟล์ในระบบ Local Storage และทำ Symlink เพื่อการแสดงผล</p>
+          </div>
+        </div>
+        <div class="bg-slate-900 p-6 rounded-xl border border-purple-500/20 code-font text-sm leading-relaxed">
+          <span class="text-slate-500">// Store Image</span><br>
+          $path = $request->file('image')<br>
+          &nbsp;&nbsp;->store('products', 'public');<br><br>
+          <span class="text-slate-500">// Save to DB</span><br>
+          Product::create([<br>
+          &nbsp;&nbsp;'image' => $path<br>
+          ]);
+        </div>
+      </div>
+    </div>
+    <p class="mt-8 text-center text-slate-500"><i class="fas fa-terminal mr-2"></i> หัวใจของวันนี้: <strong>php artisan
+        storage:link</strong></p>
+  </section>
+
+  <!-- Slide 6: Day 5 - Masterpiece -->
+  <section class="slide max-w-6xl mx-auto" id="day5">
+    <div class="flex items-center gap-4 mb-12">
+      <span class="bg-slate-700 px-6 py-1 rounded-full text-sm font-bold">DAY 05</span>
+      <h2 class="text-4xl font-bold">The Masterpiece</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 mb-12">
+      <div class="card p-8">
+        <h3 class="text-2xl font-bold mb-6 flex items-center gap-3"><i class="fas fa-edit text-blue-400"></i> Update &
+          Delete</h3>
+        <ul class="space-y-4 text-slate-400">
+          <li><i class="fas fa-circle-dot text-xs mr-2"></i> แก้ไขข้อมูลสินค้าพร้อมเปลี่ยนรูปใหม่</li>
+          <li><i class="fas fa-circle-dot text-xs mr-2"></i> ระบบลบรูปเก่าออกจาก Server เมื่อมีการเปลี่ยนหรือลบข้อมูล
+          </li>
+          <li><i class="fas fa-circle-dot text-xs mr-2"></i> การแจ้งเตือนผลลัพธ์ (Flash Messages)</li>
+        </ul>
+      </div>
+      <div class="card p-8 border-red-500/20">
+        <h3 class="text-2xl font-bold mb-6 flex items-center gap-3"><i class="fas fa-user-shield text-red-400"></i>
+          Authorization</h3>
+        <ul class="space-y-4 text-slate-400">
+          <li><i class="fas fa-circle-dot text-xs mr-2"></i> ระบบป้องกัน: "ข้อมูลใคร ข้อมูลมัน"</li>
+          <li><i class="fas fa-circle-dot text-xs mr-2"></i> การใช้ Laravel Policies ควบคุมสิทธิ์การเข้าถึง</li>
+          <li><i class="fas fa-circle-dot text-xs mr-2"></i> การตรวจสอบสิทธิ์ในหน้า Blade Template</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="text-center mt-8">
+      <h2 class="text-4xl font-bold mb-4 gradient-text">🎉 สรุปโปรเจกต์สุดท้าย</h2>
+      <p class="text-xl font-light text-slate-300">"Inventory Management System with Auth & Image Upload"</p>
+    </div>
+  </section>
+
+  <!-- Slide 7: Q&A -->
+  <section class="slide text-center bg-slate-900">
+    <h1 class="text-7xl font-bold mb-8">Ready to <span class="laravel-red">Start?</span></h1>
+    <p class="text-2xl text-slate-400 mb-12 font-light italic">"การเขียนโปรแกรมไม่ใช่เรื่องยาก
+      ถ้าเรามีก้าวแรกที่ถูกต้อง"</p>
+    <div class="flex justify-center gap-8">
+      <div class="text-center">
+        <p class="text-sm text-slate-500 mb-2 uppercase tracking-widest">More Info</p>
+        <p class="text-xl font-bold">www.laravel-bootcamp.th</p>
+      </div>
+      <div class="w-[1px] h-12 bg-slate-700"></div>
+      <div class="text-center">
+        <p class="text-sm text-slate-500 mb-2 uppercase tracking-widest">Contact Instructor</p>
+        <p class="text-xl font-bold">@CodeMasterThai</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    window.onscroll = function () {
+      let winScroll = document.body.scrollTop || document.documentElement.scrollTop
+      let height = document.documentElement.scrollHeight - document.documentElement.clientHeight
+      let scrolled = (winScroll / height) * 100
+      document.getElementById("progressBar").style.width = scrolled + "%"
+    };
+  </script>
+</body>
+
+</html>
